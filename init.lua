@@ -101,6 +101,20 @@ do
   -- Set to true if you have a Nerd Font installed and selected in the terminal
   vim.g.have_nerd_font = true
 
+  -- Neovide GUI-only settings (skipped in terminal Neovim)
+  if vim.g.neovide then
+    vim.o.linespace = 7
+    vim.g.neovide_scale_factor = 0.77
+
+    -- Left Option (⌥) acts as Alt/Meta, like Kitty's macos_option_as_alt=yes.
+    -- Right Option keeps typing special characters (é, ÷, ©).
+    vim.g.neovide_input_macos_option_key_is_meta = 'only_left'
+
+    -- Cmd+V paste everywhere, including Noice's insert-mode cmdline popup
+    local function paste() vim.api.nvim_paste(vim.fn.getreg '+', true, -1) end
+    vim.keymap.set({ 'n', 'i', 'v', 'c', 't' }, '<D-v>', paste, { silent = true, desc = 'Paste Clipboard (Cmd+V)' })
+  end
+
   -- [[ Setting options ]]
   --  See `:help vim.o`
   -- NOTE: You can change these options as you wish!
