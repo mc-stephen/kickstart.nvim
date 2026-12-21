@@ -106,6 +106,10 @@ do
     vim.o.linespace = 7
     vim.g.neovide_scale_factor = 0.77
 
+    -- Fill the sub-cell remainder strip below the last grid row with the
+    -- bottom row's background so the statusline touches the window bottom
+    vim.g.neovide_fill_bottom_background = true
+
     -- Left Option (⌥) acts as Alt/Meta, like Kitty's macos_option_as_alt=yes.
     -- Right Option keeps typing special characters (é, ÷, ©).
     vim.g.neovide_input_macos_option_key_is_meta = 'only_left'
